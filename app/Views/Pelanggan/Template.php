@@ -232,15 +232,15 @@
               <a href="https://codedthemes.com/item/berry-bootstrap-5-admin-template/" target="_blank" class="btn btn-warning">Buy Now</a>
             </div>
             <hr />
-            <a href="<?=base_url()?>application/account-profile-v1.html" class="dropdown-item">
+            <a href="<?=base_url('user/profil')?>" class="dropdown-item">
               <i class="ti ti-settings"></i>
               <span>Account Settings</span>
             </a>
-            <a href="<?=base_url()?>application/social-profile.html" class="dropdown-item">
+            <a href="<?=base_url('user/profil')?>" class="dropdown-item">
               <i class="ti ti-user"></i>
-              <span>Social Profile</span>
+              <span>Profil Saya</span>
             </a>
-            <a href="<?=base_url()?>pages/login-v1.html" class="dropdown-item">
+            <a href="<?=base_url('user/logout')?>" class="dropdown-item">
               <i class="ti ti-logout"></i>
               <span>Logout</span>
             </a>
@@ -276,9 +276,9 @@
           </div>
           <div class="col-sm-6 ms-auto my-1">
             <ul class="list-inline footer-link mb-0 justify-content-sm-end d-flex">
-              <li class="list-inline-item"><a href="<?=base_url()?>index.html">Home</a></li>
-              <li class="list-inline-item"><a href="https://codedthemes.gitbook.io/berry-bootstrap/" target="_blank">Documentation</a></li>
-              <li class="list-inline-item"><a href="https://codedthemes.support-hub.io/" target="_blank">Support</a></li>
+              <li class="list-inline-item"><a href="<?=base_url('user/home')?>">Home</a></li>
+              <li class="list-inline-item"><a href="<?=base_url()?>">About</a></li>
+              <li class="list-inline-item"><a href="<?=base_url('user/komplaint/buat')?>">Buat Pengaduan</a></li>
             </ul>
           </div>
         </div>
@@ -288,7 +288,6 @@
 <script src="<?=base_url()?>assets/js/plugins/popper.min.js"></script>
 <script src="<?=base_url()?>assets/js/plugins/simplebar.min.js"></script>
 <script src="<?=base_url()?>assets/js/plugins/bootstrap.min.js"></script>
-<script src="<?=base_url()?>assets/js/icon/custom-font.js"></script>
 <script src="<?=base_url()?>assets/js/script.js"></script>
 <script src="<?=base_url()?>assets/js/theme.js"></script>
 <script src="<?=base_url()?>assets/js/plugins/feather.min.js"></script>
