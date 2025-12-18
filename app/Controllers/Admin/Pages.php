@@ -127,7 +127,7 @@ class Pages extends BaseController
                 'user_id' => session()->get('user_id'),
                 'message' => $this->request->getPost('message'),
                 'craeted_at' => date('Y-m-d H:i:s'),
-                'update_at' => date('Y-m-d H:i:s')
+                'updated_at' => date('Y-m-d H:i:s')
             ];
 
             $this->responseM->save($data);

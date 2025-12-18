@@ -35,7 +35,7 @@ class ResponseTable extends Migration
                 'type'=> 'TEXT',
                 'null'=> true
             ],
-             'update_at'=>[
+             'updated_at'=>[
                 'type'=> 'DATETIME',
                 'null'=> true
             ],

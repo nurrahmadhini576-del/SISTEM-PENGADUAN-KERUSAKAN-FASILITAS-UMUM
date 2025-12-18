@@ -12,17 +12,17 @@ class ResponseModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = false;
-    protected $allowedFields    = ['complaint_id', 'user_id', 'message', 'craeted_at', 'update_at'];
+    protected $allowedFields    = ['complaint_id', 'user_id', 'message', 'craeted_at', 'updated_at'];
 
     // Note: The actual column names in the database have typos
     // 'craeted_at' should be 'created_at'
-    // 'update_at' should be 'updated_at'
+    // 'updated_at' should be 'updated_at'
 
     // Dates
     protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'craeted_at'; // Using the actual column name
-    protected $updatedField  = 'update_at';  // Using the actual column name
+    protected $updatedField  = 'updated_at';  // Using the actual column name
 
     function getResponsesByComplaint($complaint_id) {
         return $this->select('responses.*, users.username')

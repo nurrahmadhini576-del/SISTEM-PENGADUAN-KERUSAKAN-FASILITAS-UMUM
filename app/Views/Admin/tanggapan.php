@@ -1,101 +1,120 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Tanggapan Complaint | Admin</title>
+<?= $this->extend('Admin/Template') ?>
+<?= $this->section('content') ?>
 
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        body {
-            background-color: #f4f6f9;
-        }
-        .sidebar {
-            height: 100vh;
-            background-color: #212529;
-        }
-        .sidebar a {
-            color: #fff;
-            text-decoration: none;
-            display: block;
-            padding: 12px 15px;
-        }
-        .sidebar a:hover {
-            background-color: #343a40;
-        }
-        .sidebar .active {
-            background-color: #0d6efd;
-        }
-    </style>
-</head>
-<body>
-
-<div class="container-fluid">
-    <div class="row">
-
-        <!-- SIDEBAR -->
-        <div class="col-md-2 sidebar p-0">
-            <h5 class="text-center text-white py-3 border-bottom">ADMIN PANEL</h5>
-            <a href="<?= base_url('admin/dashboard') ?>">🏠 Dashboard</a>
-            <a href="<?= base_url('admin/tanggapan') ?>" class="active">💬 Tanggapan Complaint</a>
-            <a href="<?= base_url('admin/komplaint') ?>">📄 Data Complaint</a>
-            <a href="<?= base_url('admin/profil') ?>">👤 Profil Saya</a>
-            <a href="<?= base_url('admin/logout') ?>" class="text-danger">🚪 Logout</a>
+<!-- [ breadcrumb ] start -->
+<div class="page-header">
+  <div class="page-block">
+    <div class="row align-items-center">
+      <div class="col">
+        <div class="page-header-title">
+          <h5 class="m-b-10">Tanggapan</h5>
         </div>
-
-        <!-- CONTENT -->
-        <div class="col-md-10 p-4">
-            <h3 class="mb-4">Tanggapan Complaint</h3>
-
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    Daftar Complaint
-                </div>
-                <div class="card-body">
-
-                    <!-- Contoh tabel -->
-                    <table class="table table-bordered table-hover">
-                        <thead class="table-light">
-                            <tr>
-                                <th>No</th>
-                                <th>Nama Pelanggan</th>
-                                <th>Judul Complaint</th>
-                                <th>Status</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>Andi</td>
-                                <td>Internet Lambat</td>
-                                <td><span class="badge bg-warning">Menunggu</span></td>
-                                <td>
-                                    <a href="#" class="btn btn-sm btn-success">Tanggapi</a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Siti</td>
-                                <td>Jaringan Putus</td>
-                                <td><span class="badge bg-success">Selesai</span></td>
-                                <td>
-                                    <button class="btn btn-sm btn-secondary" disabled>Selesai</button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                </div>
-            </div>
-
-        </div>
+      </div>
+      <div class="col-auto">
+        <ul class="breadcrumb">
+          <li class="breadcrumb-item"><a href="<?=base_url('admin/dashboard')?>">Home</a></li>
+          <li class="breadcrumb-item" aria-current="page">Tanggapan</li>
+        </ul>
+      </div>
     </div>
+  </div>
 </div>
+<!-- [ breadcrumb ] end -->
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- [ Main Content ] start -->
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-header">
+        <h5>Komplain Menunggu Tanggapan</h5>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Pelapor</th>
+                <th>Judul</th>
+                <th>Deskripsi</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php if(empty($complaints)): ?>
+              <tr>
+                <td colspan="7" class="text-center">Tidak ada komplain yang menunggu tanggapan</td>
+              </tr>
+              <?php else: ?>
+              <?php foreach($complaints as $complaint): ?>
+              <tr>
+                <td><?=$complaint['id']?></td>
+                <td><?=$complaint['username']?></td>
+                <td><?=$complaint['title']?></td>
+                <td><?=character_limiter($complaint['description'], 100)?></td>
+                <td>
+                  <?php if($complaint['status'] == 'baru'): ?>
+                      <span class="badge bg-warning">Baru</span>
+                  <?php elseif($complaint['status'] == 'proses'): ?>
+                      <span class="badge bg-primary">Diproses</span>
+                  <?php endif; ?>
+                </td>
+                <td><?=date('d M Y H:i', strtotime($complaint['created_at']))?></td>
+                <td>
+                  <button class="btn btn-sm btn-info" onclick="viewDetail(<?=$complaint['id']?>)">Detail</button>
+                  <select class="form-select form-select-sm d-inline-block w-auto" onchange="updateStatus(<?=$complaint['id']?>, this.value)">
+                      <option value="">Update Status</option>
+                      <option value="baru" <?=($complaint['status'] == 'baru') ? 'selected' : ''?>>Baru</option>
+                      <option value="proses" <?=($complaint['status'] == 'proses') ? 'selected' : ''?>>Proses</option>
+                      <option value="selesai">Selesai</option>
+                  </select>
+                </td>
+              </tr>
+              <?php endforeach; ?>
+              <?php endif; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="viewmodal"></div>
+<!-- [ Main Content ] end -->
 
-</body>
-</html>
+<script>
+function updateStatus(id, status) {
+    if(!status) return;
+
+    $.post("<?=base_url('admin/updateStatus')?>", {id: id, status: status}, function(response) {
+        if(response.status) {
+            Notiflix.Notify.success(response.message);
+            setTimeout(() => location.reload(), 1000);
+        }
+    });
+}
+
+function viewDetail(id) {
+    $.ajax({
+        url: "<?=base_url('admin/komplaint/detail')?>",
+        type: 'GET',
+        data: { id: id },
+        dataType: "json",
+        success: function(response) {
+            if(response.error) {
+                Notiflix.Notify.failure(response.error);
+                return;
+            }
+            $('.viewmodal').html(response.form_detail);
+            $('#modal-detail').modal('show');
+        },
+        error: function() {
+            Notiflix.Notify.failure('Gagal memuat detail komplain');
+        }
+    });
+}
+</script>
+
+<?= $this->endSection() ?>

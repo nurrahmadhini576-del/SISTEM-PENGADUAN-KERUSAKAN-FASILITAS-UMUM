@@ -120,8 +120,8 @@ function ComplaintStore()
                 // created_at hanya untuk insert
                 'created_at'  => $id ? $oldData['created_at'] : date('Y-m-d H:i:s'),
 
-                // update_at selalu diperbarui
-                'update_at'  => date('Y-m-d H:i:s'),
+                // updated_at selalu diperbarui
+                'updated_at'  => date('Y-m-d H:i:s'),
             ]);
 
             $response = [
