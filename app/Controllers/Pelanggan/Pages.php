@@ -166,10 +166,39 @@ function ComplaintStore()
 
         return $this->response->setJSON(['form_detail'=> view('Pelanggan/Complaints/detail_komplaint',['d'=>$data])]);
     }
+
+    // Profile
+    function profil() {
+        $user_id = session()->get('user_id');
+
+        // Get user information
+        $userM = new \App\Models\UserModel();
+        $data['user'] = $userM->find($user_id);
+
+        // Get complaint statistics
+        $data['stats'] = $this->complaintM->countStatusByUser($user_id);
+        // Calculate total
+        $data['stats']['total'] = ($data['stats']['baru'] ?? 0) + ($data['stats']['proses'] ?? 0) + ($data['stats']['selesai'] ?? 0);
+
+        return view('Pelanggan/Profil', $data);
+    }
+
     // logout
 
     function Logout() {
+        // Clear all session data
+        session()->remove(['user_id', 'username', 'email', 'role', 'logged_in']);
+
+        // Destroy the session completely
         session()->destroy();
-        return redirect()->to(base_url('login'));
+
+        // Clear CSRF cookie if it exists
+        if (isset($_COOKIE['csrf_cookie_name'])) {
+            unset($_COOKIE['csrf_cookie_name']);
+            setcookie('csrf_cookie_name', '', time() - 3600, '/');
+        }
+
+        // Redirect to login with a cache-busting parameter
+        return redirect()->to(base_url('login'))->withCookies();
     }
 }

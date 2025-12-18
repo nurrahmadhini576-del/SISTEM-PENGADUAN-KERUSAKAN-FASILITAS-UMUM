@@ -29,8 +29,8 @@ $routes->group('user', ['filter' => 'role:pelanggan'], function ($routes) {
     $routes->post('komplaint/delete', 'Pelanggan\Pages::ComplainDelete');
     // detail
     $routes->get('komplaint/detail','Pelanggan\Pages::ComplainDetail');
-    // Profile (temporarily redirect to home)
-    $routes->get('profil', 'Pelanggan\Pages::index');
+    // Profile
+    $routes->get('profil', 'Pelanggan\Pages::profil');
 
     // Logout
     $routes->get('logout', 'Pelanggan\Pages::Logout');
